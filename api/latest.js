@@ -14,7 +14,6 @@
 
 const REPOS = {
   voidtune: 'otzpt/VOIDTUNE',
-  'one-click': 'otzpt/Voidtune-one-click',
   'v-agent': 'otzpt/V-Agent',
 };
 

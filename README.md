@@ -6,12 +6,12 @@ page, CSS and JS inline, no build step and no framework.
 ```
 voidtune/index.html             landing page (served at / on the VOIDTUNE domain)
 v-agent/index.html              V-Agent
-c-edition/index.html            VOIDTUNE One-Click (C edition)
 companion/index.html            mobile companion
 assets/                         vt.css, vt.js, detail.js, explorer.js,
                                 terminal.js, tweaks.js, latest.js  (shared)
 api/latest.js                   serverless: current release from GitHub
 icon.png, icon.svg              site icon
+voidtune-mark.png               logo cropped tight, for use inside pages
 google03a73d05a97838af.html     Google Search Console verification
 ```
 
@@ -24,7 +24,7 @@ can find the site's source.
 ## Local
 
 No tooling required — open `index.html` in a browser. For clean URLs matching
-production (`/c-edition` rather than `/c-edition.html`):
+production (`/companion` rather than `/companion.html`):
 
 ```bash
 python3 -m http.server 8000
@@ -53,7 +53,7 @@ security headers for `/icon.png`, `/assets/*` and HTML.
 
 ## Download links
 
-Buttons read the current release from `/api/latest?repo=voidtune|one-click|v-agent`,
+Buttons read the current release from `/api/latest?repo=voidtune|v-agent`,
 which asks the GitHub releases API server-side and caches the answer at the edge
 for an hour (`stale-while-revalidate` for a day). Server-side because GitHub
 allows 60 unauthenticated requests/hour *per IP*, which one shared office NAT
