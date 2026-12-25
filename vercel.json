@@ -63,27 +63,27 @@
   "cleanUrls": false,
   "redirects": [
     {
-      "source": "/voidtune/:path*",
+      "source": "/voidtune(/.*)?",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/v1/:path*",
+      "source": "/v1(/.*)?",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/remake/:path*",
+      "source": "/remake(/.*)?",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/c-edition/:path*",
+      "source": "/c-edition(/.*)?",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/v-agent/:path*",
+      "source": "/v-agent(/.*)?",
       "destination": "/codebreu/",
       "permanent": true
     }
