@@ -1,11 +1,11 @@
 # voidtune-website
 
-The VOIDTUNE and V-Agent sites. Plain static HTML with one shared
+The VOIDTUNE and Codebreu (previously V-Agent) sites. Plain static HTML with one shared
 stylesheet, no build step and no framework.
 
 ```
 voidtune.html                   VOIDTUNE page (served at / on its domain)
-v-agent/index.html              V-Agent page (served at / on its domain)
+codebreu/index.html             Codebreu page(served at / on its domain)
 companion/index.html            placeholder for the phone app
 assets/site.css                 shared colours, type and layout
 assets/fonts/                   Anybody and Instrument Sans (OFL), self-hosted
@@ -29,7 +29,7 @@ can find the site's source.
 ## Local
 
 No tooling required. Links start at the site root, so use a local server and
-open `/voidtune.html` or `/v-agent/`:
+open `/voidtune.html` or `/codebreu/`:
 
 ```bash
 python3 -m http.server 8000
@@ -40,7 +40,7 @@ python3 -m http.server 8000
 | Domain | Serves |
 | --- | --- |
 | [voidtune-website.vercel.app](https://voidtune-website.vercel.app) | `voidtune.html` |
-| [v-agent-ide.vercel.app](https://v-agent-ide.vercel.app) | `v-agent/index.html` |
+| [v-agent-ide.vercel.app](https://v-agent-ide.vercel.app) | `codebreu/index.html` |
 
 Both Vercel projects deploy this same repo; a host-conditional rewrite in
 `vercel.json` decides which page `/` serves. No duplicated assets.
@@ -58,7 +58,7 @@ security headers for `/icon.png`, `/assets/*` and HTML.
 
 ## Download links
 
-Buttons read the current release from `/api/latest?repo=voidtune|v-agent`,
+Buttons read the current release from `/api/latest?repo=voidtune|codebreu`,
 which asks the GitHub releases API server-side and caches the answer at the edge
 for an hour (`stale-while-revalidate` for a day). Server-side because GitHub
 allows 60 unauthenticated requests/hour *per IP*, which one shared office NAT

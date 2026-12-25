@@ -50,10 +50,10 @@
       "has": [
         {
           "type": "host",
-          "value": "v-agent.*\\.vercel\\.app"
+          "value": "(v-agent|codebreu).*\\.vercel\\.app"
         }
       ],
-      "destination": "/v-agent/"
+      "destination": "/codebreu/"
     },
     {
       "source": "/",
@@ -80,6 +80,11 @@
     {
       "source": "/c-edition/:path*",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v-agent/:path*",
+      "destination": "/codebreu/",
       "permanent": true
     }
   ]

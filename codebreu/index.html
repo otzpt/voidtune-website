@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>V-Agent: a code editor with AI that runs on your PC</title>
-<meta name="description" content="Free, open-source code editor for Windows and Linux. A fork of Zed with local AI through Ollama, one-click Build and Run, and Arduino tools.">
-<meta property="og:title" content="V-Agent">
+<title>Codebreu: a code editor with AI that runs on your PC</title>
+<meta name="description" content="Codebreu, previously V-Agent, is a free, open-source code editor for Windows and Linux. A fork of Zed with local AI through Ollama and no telemetry.">
+<meta property="og:title" content="Codebreu">
 <meta property="og:description" content="A fast native code editor. The AI runs on your own PC by default.">
-<meta property="og:image" content="https://v-agent-ide.vercel.app/img/v-agent.png">
+<meta property="og:image" content="https://v-agent-ide.vercel.app/img/codebreu.png">
 <meta property="og:url" content="https://v-agent-ide.vercel.app/">
 <meta name="theme-color" content="#1b0b30">
 <link rel="canonical" href="https://v-agent-ide.vercel.app/">
-<link rel="icon" href="/img/v-agent.png">
+<link rel="icon" href="/img/codebreu.png">
 <link rel="preload" href="/assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=2">
 <style>
@@ -47,7 +47,7 @@ details p{padding-bottom:24px;max-width:62ch}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><nav class="wrap" aria-label="Main">
-  <a class="brand" href="#main"><img src="/img/v-agent.png" alt="" width="36" height="36">V-Agent</a>
+  <a class="brand" href="#main"><img src="/img/codebreu.png" alt="" width="36" height="36">Codebreu</a>
   <a class="links-extra" href="#adds">Features</a>
   <a class="links-extra" href="#faq">Questions</a>
   <a class="links-extra" href="https://voidtune-website.vercel.app/">VOIDTUNE</a>
@@ -58,19 +58,20 @@ details p{padding-bottom:24px;max-width:62ch}
 <section class="band hero"><div class="wrap">
   <h1>A fast code editor with AI that stays on your PC</h1>
   <div class="stack">
-    <p class="lede">V-Agent is a fork of the Zed editor for Windows and Linux. Its AI uses a model on your own computer by default, so your code doesn't leave it.</p>
+    <p class="lede">Codebreu is a fork of the Zed editor for Windows and Linux. Its AI uses a model on your own computer by default, so your code doesn't leave it.</p>
     <div class="row">
-      <a class="btn cut" href="#install">Install V-Agent</a>
-      <a class="btn quiet cut" href="https://github.com/otzpt/V-Agent">Read the code</a>
+      <a class="btn cut" href="#install">Install Codebreu</a>
+      <a class="btn quiet cut" href="https://github.com/otzpt/Codebreu">Read the code</a>
     </div>
-    <p>Free and open source. No account, no telemetry.</p>
+    <p>Free and open source. No account, no telemetry. Previously called V&#8209;Agent.</p>
   </div>
 </div></section>
 
 <section class="band on-light" id="install"><div class="wrap">
   <div class="stack">
-    <h2>Install <span data-latest="v-agent" data-latest-field="version">v1.2.2</span></h2>
+    <h2>Install <span data-latest="codebreu" data-latest-field="version">v1.2.2</span></h2>
     <p class="lede">Pick your system. Everything is 64-bit x86, and you need a working Vulkan driver.</p>
+    <p>Versions up to 1.2.2 are still called V-Agent, both in the file names and once installed.</p>
   </div>
   <div class="os" role="tablist" aria-label="System">
     <button role="tab" id="t-win" aria-controls="p-win" aria-selected="true">Windows</button>
@@ -83,37 +84,39 @@ details p{padding-bottom:24px;max-width:62ch}
     <div role="tabpanel" id="p-win" aria-labelledby="t-win">
       <p>The installer doesn't need administrator rights. Windows will warn about an unknown publisher, because the files are not signed.</p>
       <div class="row">
-        <a class="btn cut" style="background:var(--amber);color:var(--void)" data-latest="v-agent" data-latest-asset=".msi" href="https://github.com/otzpt/V-Agent/releases/latest/download/V-Agent-x64.msi">Download installer</a>
-        <a class="btn quiet cut" style="background:var(--plum)" data-latest="v-agent" data-latest-asset="windows-x86_64.zip" href="https://github.com/otzpt/V-Agent/releases/latest/download/V-Agent-windows-x86_64.zip">Download portable zip</a>
+        <a class="btn cut" style="background:var(--amber);color:var(--void)" data-latest="codebreu" data-latest-asset=".msi" href="https://github.com/otzpt/Codebreu/releases/latest/download/V-Agent-x64.msi">Download installer</a>
+        <a class="btn quiet cut" style="background:var(--plum)" data-latest="codebreu" data-latest-asset="windows-x86_64.zip" href="https://github.com/otzpt/Codebreu/releases/latest/download/V-Agent-windows-x86_64.zip">Download portable zip</a>
       </div>
     </div>
-    <div role="tabpanel" id="p-any" aria-labelledby="t-any"><p>The script finds your package manager and installs the right file. On Void it installs in your home folder without root.</p>
-<pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/otzpt/V-Agent/main/install.sh | sh</pre></div>
+    <div role="tabpanel" id="p-any" aria-labelledby="t-any"><p>The AppImage is one file that runs without installing anything.</p>
+<pre tabindex="0" data-latest="codebreu" data-latest-asset=".appimage" data-latest-tpl="curl -LO {url}&#10;chmod +x {filename}&#10;./{filename}">curl -LO https://github.com/otzpt/Codebreu/releases/latest/download/V-Agent-x86_64.AppImage
+chmod +x V-Agent-x86_64.AppImage
+./V-Agent-x86_64.AppImage</pre></div>
     <div role="tabpanel" id="p-arch" aria-labelledby="t-arch"><p>Also for Manjaro, EndeavourOS and CachyOS.</p>
-<pre tabindex="0">curl -LO https://github.com/otzpt/V-Agent/releases/latest/download/V-Agent-x86_64.pkg.tar.zst
+<pre tabindex="0" data-latest="codebreu" data-latest-asset=".pkg.tar.zst" data-latest-tpl="curl -LO {url}&#10;sudo pacman -U {filename}">curl -LO https://github.com/otzpt/Codebreu/releases/latest/download/V-Agent-x86_64.pkg.tar.zst
 sudo pacman -U V-Agent-x86_64.pkg.tar.zst</pre></div>
     <div role="tabpanel" id="p-deb" aria-labelledby="t-deb"><p>Also for Mint and Pop!_OS.</p>
-<pre tabindex="0">curl -LO https://github.com/otzpt/V-Agent/releases/latest/download/V-Agent-amd64.deb
+<pre tabindex="0" data-latest="codebreu" data-latest-asset=".deb" data-latest-tpl="curl -LO {url}&#10;sudo apt install ./{filename}">curl -LO https://github.com/otzpt/Codebreu/releases/latest/download/V-Agent-amd64.deb
 sudo apt install ./V-Agent-amd64.deb</pre></div>
     <div role="tabpanel" id="p-fed" aria-labelledby="t-fed"><p>Also for RHEL. openSUSE can use the same file.</p>
-<pre tabindex="0">curl -LO https://github.com/otzpt/V-Agent/releases/latest/download/V-Agent-x86_64.rpm
+<pre tabindex="0" data-latest="codebreu" data-latest-asset=".rpm" data-latest-tpl="curl -LO {url}&#10;sudo dnf install ./{filename}">curl -LO https://github.com/otzpt/Codebreu/releases/latest/download/V-Agent-x86_64.rpm
 sudo dnf install ./V-Agent-x86_64.rpm</pre></div>
   </div>
-  <p style="margin-top:24px">The AppImage, tarball and Void package are on the <a href="https://github.com/otzpt/V-Agent/releases/latest">release page</a>.</p>
+  <p style="margin-top:24px">The tarball and Void package are on the <a href="https://github.com/otzpt/Codebreu/releases/latest">release page</a>.</p>
 </div></section>
 
 <section class="band on-plum" id="adds"><div class="wrap">
   <div class="stack">
-    <h2>What V-Agent adds to Zed</h2>
+    <h2>What Codebreu adds to Zed</h2>
     <p class="lede">You keep Zed's speed, language support, Vim mode, Git, terminal and extensions.</p>
   </div>
   <div class="adds">
     <article class="big cut"><h3>Local AI first</h3><p>The agent can read, search and edit your project using a model in Ollama or llama.cpp. No API key needed. If you prefer a cloud model, bring your own key for Anthropic, OpenAI, Gemini or any compatible service.</p><p>A lean mode with fewer tools sends about 6,200 tokens per request instead of 11,300, which helps small models.</p></article>
-    <article class="pink"><h3>Build and Run</h3><p>Press one button. V-Agent picks the compiler from the file type, such as C, C++, Python, Go, Rust or Java, and offers to install it if it's missing.</p></article>
-    <article class="half"><h3>Arduino</h3><p>Open a sketch and you get Verify, Upload, a board list and the serial monitor. Code completion knows the Arduino functions.</p></article>
+    <article class="pink"><h3>Build and Run</h3><p><strong>Coming after 1.2.2.</strong> Press one button. Codebreu picks the compiler from the file type, such as C, <span style="white-space:nowrap">C++</span>, Python, Go, Rust or Java, and offers to install it if it's missing.</p></article>
+    <article class="half"><h3>Arduino</h3><p><strong>Coming after 1.2.2.</strong> Open a sketch and you get Verify, Upload, a board list and the serial monitor. Code completion knows the Arduino functions.</p></article>
     <article class="half dark"><h3>Easier to find your way</h3><p>A bar on the left opens files, search, Git, AI and the terminal, like in VS Code. File icons are coloured by language.</p></article>
-    <article class="half soft"><h3>No telemetry</h3><p>The code that reported to Zed's servers was removed. V-Agent looks for updates only when you ask it to.</p></article>
-    <article class="half"><h3>Assembly and Pico</h3><p>Open an assembly or Raspberry Pi Pico PIO file and V-Agent suggests the matching extension.</p></article>
+    <article class="half soft"><h3>No telemetry</h3><p>The code that reported to Zed's servers was removed. Codebreu looks for updates only when you ask it to.</p></article>
+    <article class="half"><h3>Assembly and Pico</h3><p>Open an assembly or Raspberry Pi Pico PIO file and Codebreu suggests the matching extension.</p></article>
   </div>
 </div></section>
 
@@ -122,8 +125,9 @@ sudo dnf install ./V-Agent-x86_64.rpm</pre></div>
   <div>
     <details open><summary>Is my code sent anywhere?</summary><p>Not with a local model. If you add a key for a cloud model, the parts of your code the agent reads go to that company.</p></details>
     <details><summary>Which local model should I use?</summary><p>One that supports tools, or the agent can't open or edit files. Run <code>ollama show</code> with the model's name and look for "tools". With 8 GB of video memory, <code>qwen3:8b</code> is a good start.</p></details>
+    <details><summary>What happened to V-Agent?</summary><p>It is the same editor with a new name. Other projects were also called V-Agent. Codebreu joins "code" and "breu", Portuguese for pitch black. The first Codebreu version will take over your V-Agent settings, threads and extensions when it starts.</p></details>
     <details><summary>Is there a macOS version?</summary><p>There is no download yet. You can build it from source.</p></details>
-    <details><summary>Is this an official Zed product?</summary><p>No. V-Agent is a personal project based on Zed's open-source code. It is not affiliated with, endorsed by or sponsored by Zed Industries, Inc.</p></details>
+    <details><summary>Is this an official Zed product?</summary><p>No. Codebreu is a personal project based on Zed's open-source code. It is not affiliated with, endorsed by or sponsored by Zed Industries, Inc.</p></details>
   </div>
 </div></section>
 
@@ -131,7 +135,7 @@ sudo dnf install ./V-Agent-x86_64.rpm</pre></div>
   <img src="/img/otzpt.png" width="404" height="404" alt="otzpt's avatar">
   <div class="stack">
     <p class="display">otzpt</p>
-    <p class="lede">I make V-Agent, and VOIDTUNE for Windows and Linux. I'm into overclocking and system optimization, and my favourite language is C.</p>
+    <p class="lede">I make Codebreu, and VOIDTUNE for Windows and Linux. I'm into overclocking and system optimization, and my favourite language is C.</p>
     <div class="row">
       <a class="btn cut" href="https://github.com/otzpt">GitHub</a>
       <a class="btn quiet cut" href="https://x.com/otzpt_dev">X</a>
@@ -142,9 +146,9 @@ sudo dnf install ./V-Agent-x86_64.rpm</pre></div>
 </main>
 
 <footer><div class="wrap">
-  <p>V-Agent by otzpt. Licensed under GPL-3.0.</p>
-  <a href="https://github.com/otzpt/V-Agent">Source code</a>
-  <a href="https://github.com/otzpt/V-Agent/issues">Report a problem</a>
+  <p>Codebreu by otzpt. Licensed under GPL-3.0.</p>
+  <a href="https://github.com/otzpt/Codebreu">Source code</a>
+  <a href="https://github.com/otzpt/Codebreu/issues">Report a problem</a>
   <a href="https://voidtune-website.vercel.app/">VOIDTUNE</a>
 </div></footer>
 <script>

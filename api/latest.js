@@ -14,7 +14,7 @@
 
 const REPOS = {
   voidtune: 'otzpt/VOIDTUNE',
-  'v-agent': 'otzpt/V-Agent',
+  codebreu: 'otzpt/Codebreu',
 };
 
 const megabytes = (bytes) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;

@@ -10,7 +10,7 @@
  *   <a href="..." data-latest="voidtune">Download v0.8.17</a>
  *   <span data-latest="voidtune" data-latest-field="version"></span>
  *
- * data-latest        repo key: voidtune | v-agent
+ * data-latest        repo key: voidtune | codebreu
  * data-latest-asset  substring/extension of the wanted asset, e.g. "zip" or
  *                    "msi". Without it the link gets the primary asset (the
  *                    installer), which is what a bare "Download" should be.
