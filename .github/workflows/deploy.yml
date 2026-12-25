@@ -44,7 +44,8 @@ jobs:
               parser = Parse()
               parser.feed(page.read_text(encoding='utf-8', errors='replace'))
               for link in parser.links:
-                  if link.startswith(('http://', 'https://', '#', 'data:', 'mailto:')): continue
+                  # /_vercel/ files (visit counting) are added by Vercel, not kept in the repo.
+                  if link.startswith(('http://', 'https://', '#', 'data:', 'mailto:', '/_vercel/')): continue
                   target = link.split('?')[0].split('#')[0].lstrip('/')
                   if not target: continue
                   # cleanUrls: /foo may be served by foo.html
