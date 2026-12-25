@@ -40,7 +40,7 @@ python3 -m http.server 8000
 | Domain | Serves |
 | --- | --- |
 | [voidtune-website.vercel.app](https://voidtune-website.vercel.app) | `voidtune.html` |
-| [v-agent-ide.vercel.app](https://v-agent-ide.vercel.app) | `codebreu/index.html` |
+| [codebreu.vercel.app](https://codebreu.vercel.app) | `codebreu/index.html` |
 
 Both Vercel projects deploy this same repo; a host-conditional rewrite in
 `vercel.json` decides which page `/` serves. No duplicated assets.
