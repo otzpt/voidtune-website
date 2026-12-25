@@ -50,15 +50,42 @@
       "has": [
         {
           "type": "host",
-          "value": "v-agent.*\\.vercel\\.app"
+          "value": "(v-agent|codebreu).*\\.vercel\\.app"
         }
       ],
-      "destination": "/v-agent/"
+      "destination": "/codebreu/"
     },
     {
       "source": "/",
       "destination": "/voidtune.html"
     }
   ],
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/voidtune/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v1/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/remake/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/c-edition/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v-agent/:path*",
+      "destination": "/codebreu/",
+      "permanent": true
+    }
+  ]
 }

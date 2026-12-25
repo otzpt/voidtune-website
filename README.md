@@ -1,19 +1,24 @@
 # voidtune-website
 
-The VOIDTUNE site. Plain static HTML, one self-contained file per
-page, CSS and JS inline, no build step and no framework.
+The VOIDTUNE and Codebreu (previously V-Agent) sites. Plain static HTML with one shared
+stylesheet, no build step and no framework.
 
 ```
-voidtune/index.html             landing page (served at / on the VOIDTUNE domain)
-v-agent/index.html              V-Agent
-companion/index.html            mobile companion
-assets/                         vt.css, vt.js, detail.js, explorer.js,
-                                terminal.js, tweaks.js, latest.js  (shared)
+voidtune.html                   VOIDTUNE page (served at / on its domain)
+codebreu/index.html             Codebreu page(served at / on its domain)
+companion/index.html            placeholder for the phone app
+assets/site.css                 shared colours, type and layout
+assets/fonts/                   Anybody and Instrument Sans (OFL), self-hosted
+assets/tweak-demo.js            the "try a tweak" demo on the VOIDTUNE page
+assets/latest.js                fills in the current release
 api/latest.js                   serverless: current release from GitHub
-icon.png, icon.svg              site icon
-voidtune-mark.png               logo cropped tight, for use inside pages
+img/                            images the pages use
+uploads/                        original screenshots
 google03a73d05a97838af.html     Google Search Console verification
 ```
+
+The demo's registry values are copied from `TweakCatalog.cs` in the VOIDTUNE
+repo. Update `assets/tweak-demo.js` when one of those tweaks changes.
 
 ## About this project
 
@@ -23,8 +28,8 @@ can find the site's source.
 
 ## Local
 
-No tooling required — open `index.html` in a browser. For clean URLs matching
-production (`/companion` rather than `/companion.html`):
+No tooling required. Links start at the site root, so use a local server and
+open `/voidtune.html` or `/codebreu/`:
 
 ```bash
 python3 -m http.server 8000
@@ -34,17 +39,17 @@ python3 -m http.server 8000
 
 | Domain | Serves |
 | --- | --- |
-| [voidtune-website.vercel.app](https://voidtune-website.vercel.app) | `voidtune/index.html` |
-| [v-agent-ide.vercel.app](https://v-agent-ide.vercel.app) | `v-agent/index.html` |
+| [voidtune-website.vercel.app](https://voidtune-website.vercel.app) | `voidtune.html` |
+| [v-agent-ide.vercel.app](https://v-agent-ide.vercel.app) | `codebreu/index.html` |
 
 Both Vercel projects deploy this same repo; a host-conditional rewrite in
 `vercel.json` decides which page `/` serves. No duplicated assets.
 
 Two things that are easy to get wrong here, both learned the hard way:
 
-- **Rewrites only apply when no file matches the path.** While `index.html`
-  sat at the repo root, `/` matched it and the host rule never ran. Moving the
-  landing page into `voidtune/` is what makes the rewrites reachable.
+- **Rewrites only apply when no file matches the path.** An `index.html` at the
+  repo root would match `/`, and the host rule would never run. That is why the
+  landing page is called `voidtune.html`.
 - **`cleanUrls` must stay off.** It 308s `/googleXXXX.html` to the extensionless
   path, and Google Search Console checks that exact `.html` URL.
 
@@ -53,7 +58,7 @@ security headers for `/icon.png`, `/assets/*` and HTML.
 
 ## Download links
 
-Buttons read the current release from `/api/latest?repo=voidtune|v-agent`,
+Buttons read the current release from `/api/latest?repo=voidtune|codebreu`,
 which asks the GitHub releases API server-side and caches the answer at the edge
 for an hour (`stale-while-revalidate` for a day). Server-side because GitHub
 allows 60 unauthenticated requests/hour *per IP*, which one shared office NAT
@@ -69,8 +74,8 @@ is down the page still offers a valid, if older, download.
 <span data-latest="voidtune" data-latest-tpl="{kind} · {size}">…</span>
 ```
 
-`/assets/*` is cached for a week, so **bump the `?v=` on the `latest.js` script
-tags whenever that file changes** — otherwise returning visitors keep the old
+`/assets/*` is cached for a week, so **bump the `?v=` on the script and
+stylesheet tags whenever one of those files changes** — otherwise returning visitors keep the old
 copy.
 
 Pushing to `main` runs `.github/workflows/deploy.yml`: it checks every page
@@ -95,10 +100,3 @@ measures real cache latency). Nothing from it is deployed. To look at it:
 ```bash
 git checkout 3d-cinematic
 ```
-
-## Known issues
-
-None currently tracked. (`assets/tutorial.js` was previously listed here as a
-missing 404 -- it drove the "optimization preview" demo section, which has
-since been removed along with the script tag; see repo issues #1-#3 for that
-change.)
