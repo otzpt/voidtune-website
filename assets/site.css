@@ -1,0 +1,84 @@
+/* Shared by every page. Colours come from the logo, the app and the author's avatar.
+   Each page sets --accent and --accent-ink on <body>. */
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:400 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  --void:#1b0b30; --plum:#2c1450; --violet:#6d35d9; --orchid:#b88cff; --pink:#ff6fb5;
+  --lilac:#e4d8ff; --paper:#f6f1ff; --crimson:#6b0a22; --amber:#ffc24b;
+  --accent:var(--orchid); --accent-ink:var(--void);
+  --cut:28px; --gap:24px;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--paper);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+code,pre{font-family:var(--mono);font-size:.9em}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.on-light :focus-visible{outline-color:var(--violet)}
+
+h1,h2,.display{font-family:Anybody,Impact,sans-serif;font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7.2vw,6.5rem)}
+h2{font-size:clamp(2rem,4.6vw,4rem)}
+h3{font-size:1.375rem;line-height:1.25;font-weight:700}
+.lede{font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.5;max-width:34em;text-wrap:pretty}
+
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+.band{padding-block:clamp(72px,10vw,136px);position:relative}
+.stack{display:grid;gap:var(--gap);justify-items:start;align-content:start}
+.split{display:grid;gap:clamp(40px,6vw,96px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.on-light{background:var(--lilac);color:var(--void)}
+.on-plum{background:var(--plum)}
+.on-accent{background:var(--accent);color:var(--accent-ink)}
+.on-crimson{background:var(--crimson)}
+
+/* The logo is a square turned 45 degrees, so big surfaces lose their corners at that angle. */
+.cut{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;
+  font:700 1.0625rem/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  background:var(--accent);color:var(--accent-ink);--cut:12px;transition:background-color .15s,color .15s}
+.btn:hover{background:var(--paper);color:var(--void)}
+.btn:active{background:var(--pink);color:var(--void)}
+.btn.quiet{background:#ffffff1f;color:inherit}
+.btn.quiet:hover{background:var(--paper);color:var(--void)}
+.on-light .btn,.on-accent .btn{background:var(--void);color:var(--paper)}
+.on-light .btn:hover,.on-accent .btn:hover{background:var(--violet);color:var(--paper)}
+.btn:focus-visible{outline-offset:-6px;outline-color:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+.nav{position:sticky;top:0;z-index:10;background:var(--void)}
+.nav .wrap{display:flex;align-items:center;gap:8px 32px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font:800 1.125rem/1 Anybody,Impact,sans-serif;font-stretch:125%}
+.brand img{width:40px;height:40px}
+.brand .mark{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.nav a:not(.brand,.btn){text-decoration:none;font-weight:600;padding-block:12px}
+.nav a:not(.brand,.btn):hover{text-decoration:underline;text-decoration-thickness:2px}
+.nav .btn{min-height:44px;padding:8px 20px;font-size:1rem}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:24px;top:12px;z-index:20;background:var(--paper);color:var(--void);padding:12px 16px}
+
+pre{margin:0;padding:20px 24px;background:var(--void);color:var(--lilac);overflow-x:auto;line-height:1.7;width:100%}
+
+/* Author */
+.author{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.author img{width:100%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.author .display{font-size:clamp(3rem,9vw,8rem)}
+
+footer{padding-block:48px;background:var(--void)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+footer p{margin-right:auto}
+footer a{padding-block:10px}
+
+@media (max-width:860px){
+  .split,.author{grid-template-columns:minmax(0,1fr)}
+  .author img{max-width:260px}
+  .nav .wrap{gap:12px}
+  .nav .links-extra{display:none}
+  :root{--cut:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

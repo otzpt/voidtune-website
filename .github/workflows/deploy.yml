@@ -37,7 +37,7 @@ jobs:
                       if d.get(key): self.links.append(d[key])
 
           failures = []
-          pages = sorted(pathlib.Path('.').glob('*.html'))
+          pages = sorted(pathlib.Path('.').rglob('*.html'))
           if not pages: failures.append('no HTML pages found')
 
           for page in pages:

@@ -60,5 +60,27 @@
       "destination": "/voidtune.html"
     }
   ],
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/voidtune/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/v1/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/remake/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/c-edition/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }
