@@ -104,10 +104,9 @@ details p{padding-bottom:24px;max-width:62ch}
         <a class="btn quiet cut" style="background:var(--plum)" data-latest="codebreu" data-latest-asset="windows-x86_64.zip" href="https://github.com/otzpt/Codebreu/releases/latest/download/Codebreu-windows-x86_64.zip">Download portable zip</a>
       </div>
     </div>
-    <div role="tabpanel" id="p-any" aria-labelledby="t-any"><p>The AppImage is one file that runs without installing anything.</p>
-<pre tabindex="0" data-latest="codebreu" data-latest-asset=".appimage" data-latest-tpl="curl -LO {url}&#10;chmod +x {filename}&#10;./{filename}">curl -LO https://github.com/otzpt/Codebreu/releases/latest/download/Codebreu-x86_64.AppImage
-chmod +x Codebreu-x86_64.AppImage
-./Codebreu-x86_64.AppImage</pre></div>
+    <div role="tabpanel" id="p-any" aria-labelledby="t-any"><p>One command for almost every distro. It installs the right package on Arch, Debian, Ubuntu and Fedora, and goes in your home folder on the rest, such as Void. Alpine and other musl systems won't work.</p>
+<pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/otzpt/Codebreu/main/install.sh | sh</pre>
+      <p style="margin-top:16px">Prefer not to install? <a data-latest="codebreu" data-latest-asset=".appimage" href="https://github.com/otzpt/Codebreu/releases/latest/download/Codebreu-x86_64.AppImage">Download the AppImage</a>, make it executable and run it.</p></div>
     <div role="tabpanel" id="p-arch" aria-labelledby="t-arch"><p>Also for Manjaro, EndeavourOS and CachyOS.</p>
 <pre tabindex="0" data-latest="codebreu" data-latest-asset=".pkg.tar.zst" data-latest-tpl="curl -LO {url}&#10;sudo pacman -U {filename}">curl -LO https://github.com/otzpt/Codebreu/releases/latest/download/Codebreu-x86_64.pkg.tar.zst
 sudo pacman -U Codebreu-x86_64.pkg.tar.zst</pre></div>
@@ -140,7 +139,7 @@ sudo dnf install ./Codebreu-x86_64.rpm</pre></div>
   <h2>Questions</h2>
   <div>
     <details open><summary>Is my code sent anywhere?</summary><p>Not with a local model. If you add a key for a cloud model, the parts of your code the agent reads go to that company.</p></details>
-    <details><summary>Which local model should I use?</summary><p>One that supports tools, or the agent can't open or edit files. Run <code>ollama show</code> with the model's name and look for "tools". With 8 GB of video memory, <code>qwen3:8b</code> is a good start.</p></details>
+    <details><summary>Which local model should I use?</summary><p>One that supports tools, or the agent can't open or edit files. Run <code>ollama show</code> with the model's name and look for "tools". With 8 GB of video memory, use <code>qwen4:35b-a3b-q4_K_M</code> if you have 32 GB of RAM, or <code>gpt-oss:20b</code> if you have 16 GB. Part of the model runs from RAM, so close games and other heavy programs first.</p></details>
     <details><summary>What happened to V-Agent?</summary><p>It is the same editor with a new name. Other projects were also called V-Agent. Codebreu joins "code" and "breu", Portuguese for pitch black. Codebreu takes over your V-Agent settings, threads and extensions the first time it starts.</p></details>
     <details><summary>Is there a macOS version?</summary><p>There is no download yet. You can build it from source.</p></details>
     <details><summary>Is this an official Zed product?</summary><p>No. Codebreu is a personal project based on Zed's open-source code. It is not affiliated with, endorsed by or sponsored by Zed Industries, Inc.</p></details>
