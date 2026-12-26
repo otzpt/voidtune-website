@@ -186,7 +186,12 @@ sudo dnf install ./Codebreu-x86_64.rpm</pre></div>
       if (step) pick(tabs[(i + step + tabs.length) % tabs.length], true);
     });
   });
-  pick(/Linux/.test(navigator.platform) && !/Android/.test(navigator.userAgent) ? tabs[1] : tabs[0]);
+  var system = navigator.platform + ' ' + navigator.userAgent;
+  var mine = /Linux/.test(system) && !/Android/.test(system) ? tabs[1] : tabs[0];
+  pick(mine);
+  document.querySelectorAll('a[href="#install"]').forEach(function (a) {
+    a.addEventListener('click', function () { pick(mine); });
+  });
 })();
 </script>
 <script src="/assets/latest.js?v=3" defer></script>
